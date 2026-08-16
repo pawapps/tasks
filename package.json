@@ -1,0 +1,9 @@
+{
+  "name": "task-tracker",
+  "private": true,
+  "workspaces": ["apps/*"],
+  "scripts": {
+    "install-all": "npm install --workspaces",
+    "start-note": "echo 'Run backend and frontend from their folders: cd apps/api && npm install && npm run dev; cd apps/web && npm install && npm run dev'"
+  }
+}

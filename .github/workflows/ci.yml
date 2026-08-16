@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [18.x]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Install API deps
+        run: |
+          cd apps/api
+          npm ci
+
+      - name: Run API tests
+        run: |
+          cd apps/api
+          npm test --if-present
+
+      - name: Install and build web
+        run: |
+          cd apps/web
+          npm ci
+          npm run build --if-present
